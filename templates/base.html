@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Stock Forecast App{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <!-- Navbar -->
+  <div style="background-color: black; padding: 10px;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <div style="color: white; font-weight: bold; font-size: 20px;">
+        📈 Stock Forecast
+      </div>
+      <div>
+        <a href="{{ url_for('index') }}" style="color: white; margin-left: 20px; text-decoration: none;">Home</a>
+        <a href="{{ url_for('monthly') }}" style="color: white; margin-left: 20px; text-decoration: none;">Monthly Prediction</a>
+        <a href="{{ url_for('future') }}" style="color: white; margin-left: 20px; text-decoration: none;">Future Prediction</a>
+        
+        <a href="/future_direction"  style="color: white; margin-left: 20px; text-decoration: none;">Future + Direction</a></li>
+
+      </div>
+    </div>
+  </div>
+
+  {% block content %}{% endblock %}
+</body>
+</html>

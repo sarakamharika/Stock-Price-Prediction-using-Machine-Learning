@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<h1 style="color: black; margin-top: 20px;">Welcome to the Stock Forecast App</h1>
+
+<h2>Historical Stock Prices</h2>
+<img src="{{ url_for('static', filename=historical_chart.split('/')[-1]) }}" alt="Historical Chart">
+
+<h2>Next 30-Day Forecast</h2>
+<img src="{{ url_for('static', filename=forecast_chart.split('/')[-1]) }}" alt="Forecast Chart">
+{% endblock %}

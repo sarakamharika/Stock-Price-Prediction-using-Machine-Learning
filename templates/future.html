@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Future Prediction{% endblock %}
+{% block content %}
+<h1 style="color: black; margin-top: 20px;">Future Stock Price Forecast (Next 30 Days)</h1>
+
+<img src="{{ url_for('static', filename=future_chart.split('/')[-1]) }}" alt="Future Forecast Chart">
+
+<h2>Forecast Table</h2>
+<table border="1" cellpadding="8" cellspacing="0">
+  <tr>
+    <th>Date</th>
+    <th>Predicted Price (USD)</th>
+  </tr>
+  {% for date, price in prediction_table %}
+  <tr>
+    <td>{{ date }}</td>
+    <td>{{ price }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
